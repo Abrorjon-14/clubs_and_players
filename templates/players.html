@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Players</h1>
+
+<div class="players">
+
+    {% for player in players %}
+
+    <div class="player-card">
+
+        <img src="{{ player.image.url }}" alt="{{ player.name }}">
+
+        <h2>{{ player.name }}</h2>
+
+        <p>{{ player.position }}</p>
+
+        <p>⚽ {{ player.goals }} goals</p>
+
+        <a href="{% url 'player_info' player.id %}">View Details</a>
+
+    </div>
+
+    {% empty %}
+
+    <h2>No players found</h2>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

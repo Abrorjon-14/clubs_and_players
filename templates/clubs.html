@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="clubs">
+
+    {% for club in clubs %}
+
+    <div class="card">
+
+        <img src="{{ club.logo.url }}" alt="{{ club.name }}">
+
+        <h2>{{ club.name }}</h2>
+
+        <p>{{ club.country }}</p>
+
+        <a href="{% url 'club_players' club.id %}">Players</a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
